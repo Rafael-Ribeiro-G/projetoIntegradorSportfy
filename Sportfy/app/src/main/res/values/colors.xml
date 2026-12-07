@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="sportfy_fundo">#0B1220</color>
+    <color name="sportfy_card">#182234</color>
+    <color name="sportfy_verde">#B9F54B</color>
+    <color name="sportfy_verde_escuro">#243B2A</color>
+    <color name="sportfy_branco">#F6F9FE</color>
+    <color name="sportfy_secundario">#AAB8CC</color>
+    <color name="sportfy_borda">#2B384C</color>
+    <color name="sportfy_preto">#0B1220</color>
+</resources>
