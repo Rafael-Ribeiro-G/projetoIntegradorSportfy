@@ -1,7 +1,3 @@
-# 🗄️ Módulo Banco de Dados & Nuvem — Sportfy
-
-**Responsável Técnico**: Enzo[cite: 5]  
-**Tecnologias**: PostgreSQL / MySQL, Docker, Docker Compose, Serviços de Nuvem[cite: 3, 5]
 # 🏆 Sportfy — Pratique & Conecte & Divirta-se
 
 > **Projeto Integrador - 4º Semestre**  
