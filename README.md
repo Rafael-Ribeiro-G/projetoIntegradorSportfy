@@ -1,6 +1,6 @@
 # 🎨 Módulo Frontend Mobile — Sportfy
 
-**Responsáveis Técnicos**: Sábio e Gabriel[cite: 5]  
+**Responsáveis Técnicos**: Eduardo Sabio[cite: 5]  
 **Tecnologias**: React Native / Flutter, Axios, Context API, Expo[cite: 3, 5]
 
 ---
