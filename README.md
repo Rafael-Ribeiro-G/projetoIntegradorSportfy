@@ -2,6 +2,18 @@
 
 **Responsável Técnico**: Enzo[cite: 5]  
 **Tecnologias**: PostgreSQL / MySQL, Docker, Docker Compose, Serviços de Nuvem[cite: 3, 5]
+# 🏆 Sportfy — Pratique & Conecte & Divirta-se
+
+> **Projeto Integrador - 4º Semestre**  
+> *Análise e Desenvolvimento de Sistemas*
+
+---
+
+## 📌 Sobre o Projeto
+
+O **Sportfy** é uma plataforma *mobile* desenvolvida para solucionar um problema comum enfrentado por atletas amadores e praticantes de atividades físicas: **a dificuldade de encontrar pessoas disponíveis para organizar e praticar esportes coletivos ou individuais**.
+
+Seja para completar a linha do futebol no final de semana, encontrar uma dupla para o vôlei de praia ou reunir uma turma para o basquete, o aplicativo conecta usuários com base em preferências esportivas e geolocalização.
 
 ---
 
