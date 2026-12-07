@@ -1,3 +1,5 @@
+# Projeto Integrador Sportfy
+
 # 🏆 Sportfy — Pratique & Conecte & Divirta-se
 
 > **Projeto Integrador - 4º Semestre**  
@@ -13,29 +15,67 @@ Seja para completar a linha do futebol no final de semana, encontrar uma dupla p
 
 ---
 
-## 🎯 Objetivo do Módulo
+## 📱 Principais Telas e Funcionalidades
 
-Garantir a modelagem relacional, persistência, integridade e alta disponibilidade dos dados do aplicativo Sportfy, além de orquestrar os ambientes de execução através de containers Docker e hospedagem em nuvem[cite: 3, 5].
-
----
-
-## 📊 Estrutura Relacional (Principais Tabelas)
-
-* **`usuarios`**: `id`, `nome`, `email`, `senha_hash`, `bio`, `localizacao`, `nota_avaliacao`[cite: 3, 5].
-* **`esportes`**: `id`, `nome` (Futebol, Vôlei, Basquete, etc.), `icone`[cite: 3].
-* **`eventos`**: `id`, `titulo`, `descricao`, `data_hora`, `localizacao`, `criador_id`, `esporte_id`[cite: 3, 5].
-* **`participantes_evento`**: `evento_id`, `usuario_id`, `status_confirmacao`[cite: 3, 5].
+- **Home / Descobrir**: Apresentação da plataforma e atalhos para exploração rápida de partidas.
+- **Ver Eventos**: Feed interativo com sugestões e partidas criadas na região.
+- **Criar Evento**: Formulação de novas partidas com upload de fotos, descrição, esporte, data e local.
+- **Login e Criar Conta**: Sistema de autenticação seguro para gerenciamento de perfis.
+- **Conta / Perfil do Usuário**: Exibição da foto de perfil, avaliação (estrelas), bio, localização e esportes favoritos.
+- **Chatbot de Suporte**: Assistente virtual integrado para tirar dúvidas e sugerir eventos de acordo com o perfil do usuário.
 
 ---
 
-## 🛠️ Como Executar Este Módulo Localmente
+## 🛠️ Tecnologias e Arquitetura
+
+O projeto foi concebido seguindo as melhores práticas de engenharia de software e arquitetura em camadas:
+
+- **Frontend Mobile**: React Native / Flutter
+- **Backend & API REST**: Node.js / Python / Java
+- **Banco de Dados**: PostgreSQL / MySQL (Relacional)
+- **Infraestrutura**: Docker & Deploy em Nuvem
+- **Inteligência Artificial**: Algoritmo de recomendação de partidas e Chatbot interativo
+- **Cibersegurança**: Autenticação via JWT, criptografia de dados e análise contínua de vulnerabilidades
+
+---
+
+## 👥 Estrutura do Time & Responsabilidades (EAP)
+
+A organização das frentes de trabalho segue a Estrutura Analítica do Projeto (EAP):
+
+| Integrante | Área / Módulo | Principais Entregas |
+| :--- | :--- | :--- |
+| **Rafa** | Gestão de Projetos | Documentação, Cronograma, TAP e Organização do Time |
+| **Fabiano** | Cibersegurança | Diretrizes de Segurança, Proteção de Dados e Análise de Falhas |
+| **Danilo** | Back-End | APIs REST de Autenticação, Cadastro de Usuários e Eventos |
+| **Enzo** | Banco de Dados & Nuvem | Modelagem de Tabelas, Consultas SQL e Deploy em Nuvem |
+| **Sábio & Gabriel** | Front-End Mobile | Identidade Visual e Desenvolvimento das Telas (Home, Eventos, Perfil) |
+| **Guilherme** | IA & Chatbot | Algoritmo de Recomendação e Chat de Suporte |
+
+---
+
+## 🚀 Como Executar o Projeto
+
+### Pré-requisitos
+- Node.js (v18+) ou ambiente da linguagem escolhida
+- Docker e Docker Compose
+- Git
+
+### Passos para Instalação
 
 ```bash
-# 1. Acesse o diretório do banco de dados
-cd database
+# 1. Clone o repositório
+git clone [https://github.com/seu-usuario/sportfy.git](https://github.com/seu-usuario/sportfy.git)
 
-# 2. Suba o container do banco de dados via Docker Compose
-docker-compose up -d database
+# 2. Acesse o diretório do projeto
+cd sportfy
 
-# 3. Executar as migrations / scripts de população inicial
-npm run migrate # ou docker exec -i <container_id> psql -U usuario -d sportfy < init.sql
+# 3. Suba os containers da infraestrutura (Banco de Dados e API)
+docker-compose up -d
+
+# 4. Instale as dependências do app mobile
+cd mobile
+npm install
+
+# 5. Execute o aplicativo
+npx react-native run-android # ou flutter run
