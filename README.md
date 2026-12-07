@@ -65,17 +65,13 @@ A organização das frentes de trabalho segue a Estrutura Analítica do Projeto 
 
 ```bash
 # 1. Clone o repositório
-git clone [https://github.com/seu-usuario/sportfy.git](https://github.com/seu-usuario/sportfy.git)
+git clone https://github.com/Rafael-Ribeiro-G/sportfy.git
 
 # 2. Acesse o diretório do projeto
 cd sportfy
 
 # 3. Suba os containers da infraestrutura (Banco de Dados e API)
-docker-compose up -d
+docker compose up -d
 
-# 4. Instale as dependências do app mobile
-cd mobile
-npm install
-
-# 5. Execute o aplicativo
-npx react-native run-android # ou flutter run
+# 4. Abra o módulo mobile no Android Studio
+# Selecione a pasta /mobile (ou a raiz do projeto Android), aguarde o Gradle sincronizar as dependências e execute no emulador ou dispositivo físico (Shift + F10)
