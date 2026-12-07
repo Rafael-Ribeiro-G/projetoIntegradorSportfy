@@ -1,0 +1,609 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/sportfy_fundo"
+    android:focusableInTouchMode="true"
+    android:orientation="vertical">
+    <!-- O Java soma aqui a altura real da barra de status. -->
+    <LinearLayout
+        android:id="@+id/cabecalhoCriarEvento"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="20dp"
+        android:paddingTop="12dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="14dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-black"
+            android:text="sportfy."
+            android:textColor="@color/sportfy_verde"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/txtCabecalhoCriarApi"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:text="Criar evento"
+            android:textColor="@color/sportfy_branco"
+            android:textSize="25sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/txtSubcabecalhoCriarApi"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:text="Organize um encontro e conecte pessoas pelo esporte."
+            android:textColor="@color/sportfy_secundario"
+            android:textSize="13sp" />
+    </LinearLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="32dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_sportfy_card"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="📸  Foto de capa (opcional)"
+                    android:textColor="@color/sportfy_branco"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <ImageView
+                    android:id="@+id/imgFotoPreview"
+                    android:layout_width="match_parent"
+                    android:layout_height="150dp"
+                    android:layout_marginTop="12dp"
+                    android:contentDescription="Prévia da foto de capa selecionada"
+                    android:scaleType="centerCrop"
+                    android:visibility="gone" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnEscolherFoto"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Escolher foto da galeria"
+                    android:textAllCaps="false"
+                    android:textColor="@color/sportfy_verde"
+                    app:backgroundTint="@color/sportfy_fundo"
+                    app:cornerRadius="12dp" />
+
+                <TextView
+                    android:id="@+id/btnRemoverFotoApi"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:padding="8dp"
+                    android:text="Remover foto"
+                    android:textColor="@color/sportfy_secundario"
+                    android:textSize="12sp"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="26dp"
+                android:text="01  Informações do evento"
+                android:textColor="@color/sportfy_verde"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="Nome do evento *"
+                android:textColor="@color/sportfy_secundario"
+                android:textSize="13sp" />
+
+            <EditText
+                android:id="@+id/edtTitulo"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_marginTop="7dp"
+                android:background="@drawable/bg_sportfy_busca"
+                android:hint="Ex.: Futebol Society de sábado"
+                android:inputType="text"
+                android:maxLength="90"
+                android:paddingStart="15dp"
+                android:paddingEnd="15dp"
+                android:singleLine="true"
+                android:textColor="@color/sportfy_branco"
+                android:textColorHint="@color/sportfy_secundario"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="Modalidade esportiva *"
+                android:textColor="@color/sportfy_secundario"
+                android:textSize="13sp" />
+
+            <AutoCompleteTextView
+                android:id="@+id/autoEsporte"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_marginTop="7dp"
+                android:background="@drawable/bg_sportfy_busca"
+                android:completionThreshold="0"
+                android:hint="Selecione um esporte  ▾"
+                android:inputType="none"
+                android:paddingStart="15dp"
+                android:paddingEnd="15dp"
+                android:singleLine="true"
+                android:textColor="@color/sportfy_branco"
+                android:textColorHint="@color/sportfy_secundario"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="Descrição (opcional)"
+                android:textColor="@color/sportfy_secundario"
+                android:textSize="13sp" />
+
+            <EditText
+                android:id="@+id/edtDescricao"
+                android:layout_width="match_parent"
+                android:layout_height="112dp"
+                android:layout_marginTop="7dp"
+                android:background="@drawable/bg_sportfy_busca"
+                android:gravity="top|start"
+                android:hint="Descreva as regras, nível e orientações..."
+                android:inputType="textCapSentences|textMultiLine"
+                android:maxLength="700"
+                android:minLines="3"
+                android:paddingStart="15dp"
+                android:paddingTop="15dp"
+                android:paddingEnd="15dp"
+                android:textColor="@color/sportfy_branco"
+                android:textColorHint="@color/sportfy_secundario"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="26dp"
+                android:text="02 - Localização"
+                android:textColor="@color/sportfy_verde"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="Nome do local *"
+                android:textColor="@color/sportfy_secundario"
+                android:textSize="13sp" />
+
+            <EditText
+                android:id="@+id/edtNomeLocal"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_marginTop="7dp"
+                android:background="@drawable/bg_sportfy_busca"
+                android:hint="Ex.: Arena Sports"
+                android:inputType="text"
+                android:maxLength="100"
+                android:paddingStart="15dp"
+                android:paddingEnd="15dp"
+                android:singleLine="true"
+                android:textColor="@color/sportfy_branco"
+                android:textColorHint="@color/sportfy_secundario"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="CEP *"
+                android:textColor="@color/sportfy_secundario"
+                android:textSize="13sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="7dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <EditText
+                    android:id="@+id/edtCep"
+                    android:layout_width="0dp"
+                    android:layout_height="54dp"
+                    android:layout_marginEnd="10dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_sportfy_busca"
+                    android:digits="0123456789"
+                    android:hint="8 dígitos"
+                    android:inputType="number"
+                    android:maxLength="8"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
+                    android:singleLine="true"
+                    android:textColor="@color/sportfy_branco"
+                    android:textColorHint="@color/sportfy_secundario"
+                    android:textSize="14sp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnBuscarCep"
+                    android:layout_width="wrap_content"
+                    android:layout_height="54dp"
+                    android:text="Buscar"
+                    android:textAllCaps="false"
+                    android:textColor="@color/sportfy_preto"
+                    android:textStyle="bold"
+                    app:backgroundTint="@color/sportfy_verde"
+                    app:cornerRadius="12dp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/txtStatusCep"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Buscar CEP é opcional. Se falhar, preencha o endereço manualmente."
+                android:textColor="@color/sportfy_secundario"
+                android:textSize="12sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="Rua / Avenida *"
+                android:textColor="@color/sportfy_secundario"
+                android:textSize="13sp" />
+
+            <EditText
+                android:id="@+id/edtLogradouro"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_marginTop="7dp"
+                android:background="@drawable/bg_sportfy_busca"
+                android:hint="Logradouro (editável)"
+                android:inputType="text"
+                android:maxLength="110"
+                android:paddingStart="15dp"
+                android:paddingEnd="15dp"
+                android:singleLine="true"
+                android:textColor="@color/sportfy_branco"
+                android:textColorHint="@color/sportfy_secundario"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="Número *"
+                android:textColor="@color/sportfy_secundario"
+                android:textSize="13sp" />
+
+            <EditText
+                android:id="@+id/edtNumero"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_marginTop="7dp"
+                android:background="@drawable/bg_sportfy_busca"
+                android:hint="Ex.: 150 ou S/N"
+                android:inputType="text"
+                android:maxLength="12"
+                android:paddingStart="15dp"
+                android:paddingEnd="15dp"
+                android:singleLine="true"
+                android:textColor="@color/sportfy_branco"
+                android:textColorHint="@color/sportfy_secundario"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="Complemento (opcional)"
+                android:textColor="@color/sportfy_secundario"
+                android:textSize="13sp" />
+
+            <EditText
+                android:id="@+id/edtComplemento"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_marginTop="7dp"
+                android:background="@drawable/bg_sportfy_busca"
+                android:hint="Ex.: Quadra B, portão lateral"
+                android:inputType="text"
+                android:maxLength="100"
+                android:paddingStart="15dp"
+                android:paddingEnd="15dp"
+                android:singleLine="true"
+                android:textColor="@color/sportfy_branco"
+                android:textColorHint="@color/sportfy_secundario"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="Bairro *"
+                android:textColor="@color/sportfy_secundario"
+                android:textSize="13sp" />
+
+            <EditText
+                android:id="@+id/edtBairro"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_marginTop="7dp"
+                android:background="@drawable/bg_sportfy_busca"
+                android:hint="Bairro"
+                android:inputType="text"
+                android:maxLength="75"
+                android:paddingStart="15dp"
+                android:paddingEnd="15dp"
+                android:singleLine="true"
+                android:textColor="@color/sportfy_branco"
+                android:textColorHint="@color/sportfy_secundario"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="Cidade *"
+                android:textColor="@color/sportfy_secundario"
+                android:textSize="13sp" />
+
+            <EditText
+                android:id="@+id/edtCidade"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_marginTop="7dp"
+                android:background="@drawable/bg_sportfy_busca"
+                android:hint="Cidade"
+                android:inputType="text"
+                android:maxLength="75"
+                android:paddingStart="15dp"
+                android:paddingEnd="15dp"
+                android:singleLine="true"
+                android:textColor="@color/sportfy_branco"
+                android:textColorHint="@color/sportfy_secundario"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="UF *"
+                android:textColor="@color/sportfy_secundario"
+                android:textSize="13sp" />
+
+            <EditText
+                android:id="@+id/edtUf"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_marginTop="7dp"
+                android:background="@drawable/bg_sportfy_busca"
+                android:hint="Ex.: SP"
+                android:inputType="textCapCharacters"
+                android:maxLength="2"
+                android:paddingStart="15dp"
+                android:paddingEnd="15dp"
+                android:singleLine="true"
+                android:textColor="@color/sportfy_branco"
+                android:textColorHint="@color/sportfy_secundario"
+                android:textSize="14sp" />
+            <!-- A escolha do ponto nao exige permissao de GPS do usuario. -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:background="@drawable/bg_sportfy_card"
+                android:orientation="vertical"
+                android:padding="15dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="📍  Posicao do evento"
+                    android:textColor="@color/sportfy_branco"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/txtPosicaoEvento"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="7dp"
+                    android:text="Confirme o ponto no mapa para melhorar a busca por proximidade."
+                    android:textColor="@color/sportfy_secundario"
+                    android:textSize="12sp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnMarcarNoMapa"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="Conferir ponto no mapa"
+                    android:textAllCaps="false"
+                    android:textColor="@color/sportfy_preto"
+                    app:backgroundTint="@color/sportfy_verde"
+                    app:cornerRadius="12dp" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="26dp"
+                android:text="03  Data, horários e vagas"
+                android:textColor="@color/sportfy_verde"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="Data do evento *"
+                android:textColor="@color/sportfy_secundario"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/txtDataEvento"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_marginTop="7dp"
+                android:background="@drawable/bg_sportfy_busca"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:paddingStart="15dp"
+                android:paddingEnd="15dp"
+                android:text="📅  Escolher data"
+                android:textColor="@color/sportfy_branco"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="Horário de início *"
+                android:textColor="@color/sportfy_secundario"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/txtHoraInicio"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_marginTop="7dp"
+                android:background="@drawable/bg_sportfy_busca"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:paddingStart="15dp"
+                android:paddingEnd="15dp"
+                android:text="🕒  Selecionar início"
+                android:textColor="@color/sportfy_branco"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="Horário de término *"
+                android:textColor="@color/sportfy_secundario"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/txtHoraFim"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_marginTop="7dp"
+                android:background="@drawable/bg_sportfy_busca"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:paddingStart="15dp"
+                android:paddingEnd="15dp"
+                android:text="🕒  Selecionar término"
+                android:textColor="@color/sportfy_branco"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="Quantidade máxima de participantes *"
+                android:textColor="@color/sportfy_secundario"
+                android:textSize="13sp" />
+
+            <EditText
+                android:id="@+id/edtCapacidade"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_marginTop="7dp"
+                android:background="@drawable/bg_sportfy_busca"
+                android:hint="Ex.: 12"
+                android:inputType="number"
+                android:maxLength="3"
+                android:paddingStart="15dp"
+                android:paddingEnd="15dp"
+                android:singleLine="true"
+                android:textColor="@color/sportfy_branco"
+                android:textColorHint="@color/sportfy_secundario"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_sportfy_card"
+                android:padding="15dp"
+                android:text="🌍  Seu evento será público. Outros usuários poderão encontrá-lo e acessar o endereço informado."
+                android:textColor="@color/sportfy_secundario"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/txtStatusCriarApi"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text=""
+                android:textColor="@color/sportfy_secundario"
+                android:textSize="12sp"
+                android:visibility="gone" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnPublicar"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="22dp"
+                android:text="Publicar evento"
+                android:textAllCaps="false"
+                android:textColor="@color/sportfy_preto"
+                android:textStyle="bold"
+                app:backgroundTint="@color/sportfy_verde"
+                app:cornerRadius="14dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:gravity="center"
+                android:text="Confira os dados antes de publicar ou salvar."
+                android:textColor="@color/sportfy_secundario"
+                android:textSize="11sp" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>
